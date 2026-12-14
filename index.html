@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSUN Campus Map Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header & Live HUD -->
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="csun-badge">CSUN</span>
+        <div>
+          <h1>Campus Location Challenge</h1>
+          <p class="subtitle">Double-click the exact building on the locked campus map</p>
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-box">
+          <span class="stat-label">Target</span>
+          <span id="progress-display" class="stat-value">1 / 5</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Score</span>
+          <span id="score-display" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Time</span>
+          <span id="timer-display" class="stat-value">00:00.0</span>
+        </div>
+        <div class="stat-box highlight">
+          <span class="stat-label">Best Run</span>
+          <span id="best-score-display" class="stat-value">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Target Prompt Banner -->
+    <section class="prompt-banner">
+      <div class="prompt-text">
+        <span class="prompt-tag">FIND LOCATION:</span>
+        <strong id="target-name">Citrus Hall — E3</strong>
+      </div>
+      <div id="feedback-banner" class="feedback-pill neutral">
+        Double-click anywhere on the map to guess
+      </div>
+    </section>
+
+    <!-- Main Content: Locked Google Map + Leaderboard Sidebar -->
+    <main class="main-grid">
+      <div class="map-wrapper">
+        <!-- Google Maps Canvas (Panning & Zooming Disabled) -->
+        <div id="map"></div>
+
+        <!-- End-of-Game Summary Overlay -->
+        <div id="summary-overlay" class="overlay hidden">
+          <div class="summary-card">
+            <h2>Challenge Complete!</h2>
+            <p class="final-score">
+              You got <strong id="final-correct">0</strong> out of <strong>5</strong> locations correct!
+            </p>
+            <p class="final-time">
+              Completion Time: <strong id="final-time">00:00.0</strong>
+            </p>
+
+            <div class="save-score-form">
+              <input
+                type="text"
+                id="player-name"
+                maxlength="16"
+                placeholder="Enter your initials/name"
+              />
+              <button id="save-score-btn" class="btn primary">Save High Score</button>
+            </div>
+
+            <button id="restart-btn" class="btn secondary">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- High Score Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>High Scores</h2>
+          <button id="clear-scores-btn" class="text-btn" title="Clear saved scores">Reset</button>
+        </div>
+        <p class="sidebar-note">Ranked by most correct, then fastest time.</p>
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="script.js"></script>
+
+  <!-- Replace YOUR_API_KEY with your actual Google Maps JavaScript API Key -->
+  <script
+    async
+    defer
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"
+  ></script>
+</body>
+</html>
